@@ -1,6 +1,7 @@
 import streamlit as st
 import joblib
 import pandas as pd
+from src.inference import predict_maintenance
 
 st.set_page_config(
     page_title="Property Asset Intelligence Platform",
@@ -102,9 +103,7 @@ if st.button("Predict Maintenance Risk"):
         }
     )
 
-    prediction = pipeline.predict(new_building)[0]
-
-    probability = pipeline.predict_proba(new_building)[0][1]
+    prediction, probability = predict_maintenance(new_building)
     if prediction == 1:
         st.error("⚠️ Maintenance Required")
     else:
