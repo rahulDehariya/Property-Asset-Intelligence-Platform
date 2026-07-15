@@ -1,3 +1,4 @@
+import joblib
 from sklearn.pipeline import Pipeline
 from src.data_access.load_dataset import load_maintenance_dataset
 from src.feature_engineering import (
@@ -7,7 +8,9 @@ from src.feature_engineering import (
 from src.model_training import (
     split_data,
     build_baseline_model,
-    train_model
+    train_model,
+    build_random_forest,
+    build_xgboost
 )
 
 from src.preprocessing import (
@@ -16,6 +19,8 @@ from src.preprocessing import (
     build_preprocessor
 )
 from src.evaluation import evaluate_model
+from src.feature_importance import show_feature_importance
+from src.save_model import save_model
 
 df = load_maintenance_dataset()
 df = build_feature(df)
@@ -40,7 +45,7 @@ pipeline = Pipeline(
         ),
         (
             "model",
-            build_baseline_model()
+            build_xgboost()
         )
     ]
 )
@@ -56,3 +61,10 @@ evaluate_model(
     X_test,
     y_test
 )
+feature_importance = show_feature_importance(
+    pipeline,
+    X_train,
+)
+
+# Save the model
+save_model(pipeline)
