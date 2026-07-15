@@ -104,6 +104,7 @@ if st.button("Predict Maintenance Risk"):
     )
 
     prediction, probability = predict_maintenance(new_building)
+    
     if prediction == 1:
         st.error("⚠️ Maintenance Required")
     else:
