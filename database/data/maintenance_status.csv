@@ -1,0 +1,5 @@
+maintenance_status_id,status_code,status_desc,active
+1,Open,New job,True
+2,Assigned,Assigned to operative,True
+3,In Progress,Work in progress,True
+4,Completed,Completed successfully,True

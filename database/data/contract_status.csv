@@ -1,0 +1,4 @@
+contract_status_id,status_code,status_desc,active
+1,Active,Current contract,True
+2,Expired,Expired contract,True
+3,Terminated,Contract terminated,True

@@ -1,0 +1,5 @@
+tenancy_status_id,status_code,status_desc,active
+1,Active,Current tenancy,True
+2,Ending,Ending soon,True
+3,Expired,Expired tenancy,True
+4,Terminated,Terminated tenancy,True

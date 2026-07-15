@@ -1,0 +1,5 @@
+room_status_id,status_code,status_desc,active
+1,Occupied,Room is occupied,True
+2,Vacant,Room is vacant,True
+3,Reserved,Room is reserved,True
+4,Maintenance,Room under maintenance,True
