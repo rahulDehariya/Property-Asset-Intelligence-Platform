@@ -225,6 +225,146 @@ def generate_contracts(n_contracts: int = 30):
 
     return df
 
+floors = random.randint(1, 20)
+PROPERTY_RULES = {
+    "Office": {
+        "floors": (5, 15),
+        "area": (8000, 30000),
+    },
+    "School": {
+        "floors": (2, 5),
+        "area": (5000, 15000),
+    },
+    "Hospital": {
+        "floors": (3, 10),
+        "area": (12000, 40000),
+    },
+    "Residential": {
+        "floors": (1, 8),
+        "area": (1000, 10000),
+    },
+    "Warehouse": {
+        "floors": (1, 2),
+        "area": (10000, 50000),
+    },
+}
+def generate_buildings(
+    site_df: pd.DataFrame,
+    n_buildings: int = 500,
+):
+
+    buildings = []
+
+    for building_id in range(1, n_buildings + 1):
+
+        site = site_df.sample(1).iloc[0]
+
+        property_type = random.choice(
+            list(PROPERTY_RULES.keys())
+        )
+
+        rule = PROPERTY_RULES[property_type]
+
+        construction_year = random.randint(1970, 2024)
+
+        buildings.append(
+            {
+                "building_id": building_id,
+                "site_id": site["site_id"],
+                "building_code": f"BLD-{building_id:04d}",
+                "building_desc": fake.street_name(),
+                "asset_number": f"AST-{100000 + building_id}",
+                "property_type": property_type,
+                "construction_year": construction_year,
+                "floors": random.randint(
+                    *rule["floors"]
+                ),
+                "total_area": round(
+                    random.uniform(*rule["area"]),
+                    2,
+                ),
+                "last_renovation": fake.date_between(
+                    "-10y",
+                    "today",
+                ),
+            }
+        )
+
+    df = pd.DataFrame(buildings)
+
+    df.to_csv(
+        OUTPUT_DIR / "building.csv",
+        index=False,
+    )
+
+    return df
+
+ROOM_RULES = {
+    "Office": (80, 300),
+    "School": (50, 150),
+    "Hospital": (150, 500),
+    "Residential": (20, 80),
+    "Warehouse": (20, 40),
+}
+
+ROOM_TYPES = [
+    "Office",
+    "Classroom",
+    "Ward",
+    "Apartment",
+    "Storage",
+]
+
+def generate_rooms(building_df: pd.DataFrame):
+
+    rooms = []
+
+    room_id = 1
+
+    for _, building in building_df.iterrows():
+
+        min_rooms, max_rooms = ROOM_RULES[
+            building["property_type"]
+        ]
+
+        total_rooms = random.randint(
+            min_rooms,
+            max_rooms,
+        )
+
+        for i in range(total_rooms):
+
+            rooms.append(
+                {
+                    "room_id": room_id,
+                    "building_id": building["building_id"],
+                    "room_code": f"RM-{room_id:05d}",
+                    "room_desc": fake.word().title(),
+                    "room_type": random.choice(
+                        ROOM_TYPES
+                    ),
+                    "area": round(
+                        random.uniform(20, 150),
+                        2,
+                    ),
+                    "room_status_id": random.randint(
+                        1,
+                        4,
+                    ),
+                }
+            )
+
+            room_id += 1
+
+    df = pd.DataFrame(rooms)
+
+    df.to_csv(
+        OUTPUT_DIR / "room.csv",
+        index=False,
+    )
+
+    return df
+
 
 def main():
 
@@ -238,6 +378,10 @@ def main():
     generate_sites()
 
     generate_contracts()
+    site_df = generate_sites()
+    contract_df = generate_contracts()
+    building_df = generate_buildings(site_df)
+    room_df = generate_rooms(building_df)
 
     print("Synthetic data generated successfully.")
 
