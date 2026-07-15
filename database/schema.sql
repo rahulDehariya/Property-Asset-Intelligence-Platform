@@ -1,3 +1,54 @@
+CREATE TABLE room_status(
+    room_status_id SERIAL PRIMARY KEY,
+    status_code VARCHAR(100) NOT NULL,
+    status_desc VARCHAR(255) NOT NULL,
+    active BOOLEAN
+);
+
+CREATE TABLE tenancy_status(
+    tenancy_status_id SERIAL PRIMARY KEY,
+    status_code VARCHAR(100) NOT NULL,
+    status_desc VARCHAR(255) NOT NULL,
+    active BOOLEAN
+);
+
+CREATE TABLE maintenance_status(
+    maintenance_status_id SERIAL PRIMARY KEY,
+    status_code VARCHAR(100) NOT NULL,
+    status_desc VARCHAR(255) NOT NULL,
+    active BOOLEAN
+);
+
+CREATE TABLE contract_status(
+    contract_status_id SERIAL PRIMARY KEY,
+    status_code VARCHAR(100) NOT NULL,
+    status_desc VARCHAR(255) NOT NULL,
+    active BOOLEAN
+);
+
+--  user
+ CREATE TABLE user_account (
+    user_account_id SERIAL PRIMARY KEY,
+    username VARCHAR(100),
+    contractor BOOLEAN,
+    cleaner BOOLEAN,
+    manager BOOLEAN,
+    inspector BOOLEAN,
+    job_operative BOOLEAN,
+    active BOOLEAN
+);
+
+--  Contract
+CREATE TABLE contract (
+    contract_id SERIAL PRIMARY KEY,
+    supplier_name VARCHAR(100) NOT NULL,
+    contract_type VARCHAR(100),
+    start_date DATE,
+    end_date DATE,
+    contract_value DECIMAL(12,2),
+    contract_status_id INT REFERENCES contract_status(contract_status_id)
+);
+
 -- sites
 
 CREATE table site (
@@ -8,10 +59,9 @@ CREATE table site (
     description VARCHAR(255),
     zone VARCHAR(50),
     city VARCHAR(50)
-)
+);
 
 -- building
-
 CREATE TABLE building (
     building_id SERIAL PRIMARY KEY,
     site_id INT REFERENCES site(site_id) NOT NULL,
@@ -23,7 +73,7 @@ CREATE TABLE building (
     floors INT,
     total_area FLOAT,
     last_renovation  DATE
-)
+);
 
 -- Room
 
@@ -35,7 +85,7 @@ CREATE TABLE room (
     room_type VARCHAR(50),
     area FLOAT,
     room_status_id INT REFERENCES room_status(room_status_id)
-)
+);
 
 -- inspections
 CREATE TABLE inspection (
@@ -96,28 +146,8 @@ CREATE TABLE complaint (
     resolved BOOLEAN
 );
 
---  user
- CREATE TABLE user_account (
-    user_account_id SERIAL PRIMARY KEY,
-    username VARCHAR(100),
-    contractor BOOLEAN,
-    cleaner BOOLEAN,
-    manager BOOLEAN,
-    inspector BOOLEAN,
-    job_operative BOOLEAN,
-    active BOOLEAN
- )
 
---  Contract
-CREATE TABLE contract (
-    contract_id SERIAL PRIMARY KEY,
-    supplier_name VARCHAR(100) NOT NULL,
-    contract_type VARCHAR(100),
-    start_date DATE,
-    end_date DATE,
-    contract_value DECIMAL(12,2),
-    contract_status_id INT REFERENCES contract_status(contract_status_id)
-)
+
 CREATE TABLE cleaning_schedule(
     cleaning_id SERIAL PRIMARY KEY,
     room_id INT REFERENCES room(room_id),
@@ -125,7 +155,7 @@ CREATE TABLE cleaning_schedule(
     frequency INT,
     completed BOOLEAN,
     user_account_id INT REFERENCES user_account(user_account_id)
-)
+);
 
 CREATE TABLE incident (
  incident_id SERIAL PRIMARY KEY,
@@ -135,30 +165,5 @@ CREATE TABLE incident (
  building_id INT REFERENCES building(building_id),
  resolved BOOLEAN,
  user_account_id INT REFERENCES user_account(user_account_id)
-)
+);
 
-CREATE TABLE room_status(
-    room_status_id SERIAL PRIMARY KEY,
-    status_code VARCHAR(100) NOT NULL,
-    status_desc VARCHAR(255) NOT NULL,
-    active BOOLEAN
-)
-
-CREATE TABLE tenancy_status(
-    tenancy_status_id SERIAL PRIMARY KEY,
-    status_code VARCHAR(100) NOT NULL,
-    status_desc VARCHAR(255) NOT NULL,
-    active BOOLEAN
-)
-CREATE TABLE maintenance_status(
-    maintenance_status_id SERIAL PRIMARY KEY,
-    status_code VARCHAR(100) NOT NULL,
-    status_desc VARCHAR(255) NOT NULL,
-    active BOOLEAN
-)
-CREATE TABLE contract_status(
-    contract_status_id SERIAL PRIMARY KEY,
-    status_code VARCHAR(100) NOT NULL,
-    status_desc VARCHAR(255) NOT NULL,
-    active BOOLEAN
-)

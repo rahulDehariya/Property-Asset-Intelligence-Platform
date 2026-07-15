@@ -1,8 +1,19 @@
+# Environment
+.env
+
+# Python
 .venv/
 __pycache__/
-.ipynb_checkpoints/
-.pytest_cache/
+*.pyc
+
+# macOS
 .DS_Store
-.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Logs
 *.log
-models/*.pkl
