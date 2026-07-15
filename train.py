@@ -15,6 +15,7 @@ from src.preprocessing import (
     split_features_target,
     build_preprocessor
 )
+from src.evaluation import evaluate_model
 
 df = load_maintenance_dataset()
 df = build_feature(df)
@@ -30,9 +31,6 @@ X_train, X_test, y_train, y_test = split_data(
     X,
     y
 )
-print(X_train.dtypes)
-print(X_train.head())
-print(X_train.select_dtypes(include="object").columns)
 
 pipeline = Pipeline(
     steps=[
@@ -53,5 +51,8 @@ pipeline = train_model(
     y_train
 )
 
-print(df.head())
-print(df["maintenance_required"].value_counts())
+evaluate_model(
+    pipeline,
+    X_test,
+    y_test
+)
