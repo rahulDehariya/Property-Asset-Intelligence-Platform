@@ -12,6 +12,10 @@ from generators.building import generate_buildings
 from generators.contract import generate_contracts
 from generators.tenancy import generate_tenancies
 from generators.payment import generate_payments
+from generators.inspection import generate_inspections
+from generators.complaint import generate_complaints
+from generators.cleaning_schedule import generate_cleaning_schedule
+from generators.incident import generate_incidents
 
 def main():
     generate_room_status()
@@ -36,6 +40,23 @@ def main():
     tenancy_df = generate_tenancies(room_df)
 
     payment_df = generate_payments(tenancy_df)
+    inspection_df = generate_inspections(
+    building_df,
+    user_df,
+    )
+
+    complaint_df = generate_complaints(
+        room_df,
+    )
+    cleaning_df = generate_cleaning_schedule(
+        room_df,
+        user_df,
+    )
+
+    incident_df = generate_incidents(
+        building_df,
+        user_df,
+    )
 
     print("Synthetic data generated successfully.")
 
