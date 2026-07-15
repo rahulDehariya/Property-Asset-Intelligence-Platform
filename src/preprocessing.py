@@ -1,3 +1,4 @@
+# Prepare data for ML algorithms. Raw Data → Clean Data
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
@@ -62,3 +63,4 @@ def build_preprocessor():
             )
         ]
     )
+    return preprocessor
