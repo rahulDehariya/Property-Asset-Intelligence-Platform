@@ -23,16 +23,19 @@ def main():
         }
     )
 
-    prediction = pipeline.predict(new_building)
-
-    probability = pipeline.predict_proba(new_building)
+    prediction = pipeline.predict(new_building)[0]
+    probability = pipeline.predict_proba(new_building)[0][1]
 
     print("=" * 60)
     print("MAINTENANCE PREDICTION")
     print("=" * 60)
 
-    print(f"Prediction : {prediction[0]}")
-    print(f"Probability: {probability[0][1]:.2%}")
+    if prediction == 1:
+        print("Prediction : Maintenance Required")
+    else:
+        print("Prediction : No Maintenance Required")
+
+    print(f"Risk Score : {probability:.2%}")
 
 
 if __name__ == "__main__":
