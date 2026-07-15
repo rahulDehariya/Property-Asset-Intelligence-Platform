@@ -1,4 +1,4 @@
-from db_config import engine
+from config.db_config import engine
 from sqlalchemy import text
 
 with engine.connect() as conn:

@@ -1,7 +1,7 @@
 import pandas as pd
 from sqlalchemy import text
 
-from database.db_config import engine
+from config.db_config import engine
 from .maintenance_dataset import MAINTENANCE_DATASET_QUERY
 
 

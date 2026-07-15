@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from db_config import engine
+from config.db_config import engine
 
 DATA_DIR = Path("database/data")
 
