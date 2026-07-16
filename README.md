@@ -110,7 +110,8 @@ Includes:
 Property-Asset-Intelligence-Platform/
 
 │
-├── config/
+├── config
+│   ├── db_config.py
 │
 ├── database/
 │   ├── schema.sql
@@ -332,7 +333,5 @@ streamlit run dashboard/Home.py
 # Author
 
 **Rahul Dehariya**
-
-Backend Engineer → Data Scientist
 
 Built with ❤️ using Python, PostgreSQL, Scikit-learn and Streamlit.
