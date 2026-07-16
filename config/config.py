@@ -1,2 +1,8 @@
 from datetime import datetime
 CURRENT_YEAR = datetime.now().year
+
+AGE_WEIGHT = 0.20
+CONDITION_WEIGHT = 0.35
+COMPLAINT_WEIGHT = 0.15
+INCIDENT_WEIGHT = 0.15
+MAINTENANCE_WEIGHT = 0.15

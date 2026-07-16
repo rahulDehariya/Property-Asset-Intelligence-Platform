@@ -1,7 +1,7 @@
 from sqlalchemy import text
 import pandas as pd
 
-from database.db_config import engine
+from config.db_config import engine
 
 
 INSPECTION_DATASET_QUERY = """

@@ -1,7 +1,7 @@
 import streamlit as st
 import joblib
 import pandas as pd
-from src.inference import predict_maintenance
+from modules.maintenance.inference import predict_maintenance
 
 st.set_page_config(
     page_title="Property Asset Intelligence Platform",

@@ -1,11 +1,11 @@
 import joblib
 from sklearn.pipeline import Pipeline
-from src.data_access.load_dataset import load_maintenance_dataset
-from src.feature_engineering import (
+from database.load_dataset import load_maintenance_dataset
+from modules.maintenance.feature_engineering import (
     build_feature,
     create_target
 )
-from src.model_training import (
+from modules.common.model_training import (
     split_data,
     build_baseline_model,
     train_model,
@@ -13,14 +13,14 @@ from src.model_training import (
     build_xgboost
 )
 
-from src.preprocessing import (
+from modules.common.preprocessing import (
     drop_unused_columns,
     split_features_target,
     build_preprocessor
 )
-from src.evaluation import evaluate_model
-from src.feature_importance import show_feature_importance
-from src.save_model import save_model
+from modules.maintenance.evaluation import evaluate_model
+from modules.maintenance.feature_importance import show_feature_importance
+from modules.common.save_model import save_model
 
 df = load_maintenance_dataset()
 df = build_feature(df)

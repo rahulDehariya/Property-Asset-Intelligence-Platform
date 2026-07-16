@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.inference import predict_maintenance
+from modules.maintenance.inference import predict_maintenance
 
 
 new_building = pd.DataFrame(

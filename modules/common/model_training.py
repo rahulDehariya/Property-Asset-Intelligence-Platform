@@ -41,6 +41,17 @@ def build_xgboost():
         random_state=42,
         eval_metric="logloss",
     )
+def split_regression_data(X, y):
+    """
+    Split regression dataset.
+    """
+
+    return train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+)
 
 def train_model(model, X_train, y_train):
     """
