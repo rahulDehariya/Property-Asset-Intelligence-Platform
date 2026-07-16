@@ -3,7 +3,7 @@ from datetime import timedelta
 
 import pandas as pd
 
-from config import fake, OUTPUT_DIR
+from database.config import fake, OUTPUT_DIR
 
 
 def generate_tenancies(

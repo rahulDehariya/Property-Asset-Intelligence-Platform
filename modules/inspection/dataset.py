@@ -1,8 +1,10 @@
-from sqlalchemy import text
 import pandas as pd
 
-from config.db_config import engine
+from config.settings import USE_DATABASE, DATA_DIR
 
+if USE_DATABASE:
+    from config.db_config import engine
+    from sqlalchemy import text
 
 INSPECTION_DATASET_QUERY = """
 SELECT
@@ -55,7 +57,12 @@ def load_inspection_dataset():
     Load inspection priority dataset.
     """
 
-    return pd.read_sql(
-        text(INSPECTION_DATASET_QUERY),
-        engine,
+    if USE_DATABASE:
+        return pd.read_sql(
+            text(INSPECTION_DATASET_QUERY),
+            engine,
+        )
+
+    return pd.read_csv(
+        DATA_DIR / "inspection.csv"
     )

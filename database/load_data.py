@@ -4,7 +4,7 @@ import pandas as pd
 
 from config.db_config import engine
 
-DATA_DIR = Path("database/data")
+DATA_DIR = Path("data")
 
 TABLES = [
     "room_status",
