@@ -1,15 +1,17 @@
+
+from modules.maintenance.dataset import MAINTENANCE_DATASET_QUERY
+from pathlib import Path
 import pandas as pd
+from sqlalchemy import text
 
-from config.settings import USE_DATABASE, DATA_DIR
-
-if USE_DATABASE:
-    from config.db_config import engine
-    from sqlalchemy import text
+from config.db_config import engine
 
 
-def load_maintenance_dataset():
+DATA_DIR = Path("data")
 
-    if USE_DATABASE:
+def load_dashboard_dataset():
+
+    if engine is not None:
         return pd.read_sql(
             text(MAINTENANCE_DATASET_QUERY),
             engine,

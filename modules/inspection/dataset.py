@@ -1,10 +1,10 @@
+from pathlib import Path
 import pandas as pd
+from sqlalchemy import text
 
-from config.settings import USE_DATABASE, DATA_DIR
+from config.db_config import engine
 
-if USE_DATABASE:
-    from config.db_config import engine
-    from sqlalchemy import text
+DATA_DIR = Path("data")
 
 INSPECTION_DATASET_QUERY = """
 SELECT
@@ -57,7 +57,7 @@ def load_inspection_dataset():
     Load inspection priority dataset.
     """
 
-    if USE_DATABASE:
+    if engine is not None:
         return pd.read_sql(
             text(INSPECTION_DATASET_QUERY),
             engine,

@@ -1,7 +1,10 @@
-from sqlalchemy import text
+from pathlib import Path
 import pandas as pd
+from sqlalchemy import text
 
 from config.db_config import engine
+
+DATA_DIR = Path("data")
 
 
 DASHBOARD_DATASET_QUERY = """
@@ -82,11 +85,13 @@ ORDER BY b.building_id;
 """
 
 def load_dashboard_dataset():
-    """
-    Load dashboard dataset.
-    """
 
-    return pd.read_sql(
-        text(DASHBOARD_DATASET_QUERY),
-        engine,
+    if engine is not None:
+        return pd.read_sql(
+            text(DASHBOARD_DATASET_QUERY),
+            engine,
+        )
+
+    return pd.read_csv(
+        DATA_DIR / "dashboard_dataset.csv"
     )
