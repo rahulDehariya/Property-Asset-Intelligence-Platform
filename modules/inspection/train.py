@@ -18,6 +18,9 @@ from modules.inspection.evaluation import (
     evaluate_regression_model,
 )
 
+from modules.inspection.feature_importance import show_feature_importance
+from modules.common.save_model import save_model
+
 df = load_inspection_dataset()
 
 df = build_feature(df)
@@ -56,4 +59,14 @@ evaluate_regression_model(
     pipeline,
     X_test,
     y_test,
+)
+
+show_feature_importance(
+    pipeline,
+)
+
+# Save model
+save_model(
+    pipeline,
+    "inspection_model.pkl"
 )

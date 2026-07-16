@@ -1,9 +1,9 @@
 import pandas as pd
 
 
-def show_feature_importance(pipeline, X_train):
+def show_feature_importance(pipeline):
     """
-    Display Random Forest feature importance.
+    Display feature importance for Random Forest Regressor.
     """
 
     preprocessor = pipeline.named_steps["preprocessor"]
@@ -19,8 +19,10 @@ def show_feature_importance(pipeline, X_train):
     )
 
     importance = (
-        importance
-        .sort_values("Importance", ascending=False)
+        importance.sort_values(
+            "Importance",
+            ascending=False,
+        )
         .reset_index(drop=True)
     )
 
