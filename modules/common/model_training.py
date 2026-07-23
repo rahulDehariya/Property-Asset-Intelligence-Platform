@@ -1,8 +1,11 @@
 # Train the algorithm.
+import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
+from sklearn.model_selection import cross_validate
+
 
 def split_data(X, y):
     """
@@ -62,4 +65,41 @@ def train_model(model, X_train, y_train):
         y_train
     )
     return model
+
+def cross_validate_model(model, X_train, y_train, cv=5):
+    """
+    cv : int, default=5
+    Number of cross-validation folds.
+    """
+    scoring = {
+        "accuracy": "accuracy",
+        "precision": "precision",
+        "recall": "recall",
+        "f1": "f1",
+        "roc_auc": "roc_auc",
+    }
+    cv_results = cross_validate(
+        estimator=model,
+        X=X_train,
+        y=y_train,
+        cv=cv,
+        scoring=scoring,
+        n_jobs=-1,
+        return_train_score=False,
+    )
+    print("\n" + "=" * 60)
+    print(f"{cv}-Fold Cross Validation")
+    print("=" * 60)
+    for metric in scoring.keys():
+        scores = cv_results[f"test_{metric}"]
+
+        print(f"\n{metric.upper()}")
+        print(f"Mean : {np.mean(scores):.4f}")
+        print(f"Std  : {np.std(scores):.4f}")
+
+    print("=" * 60)
+
+    return cv_results
+
+
 

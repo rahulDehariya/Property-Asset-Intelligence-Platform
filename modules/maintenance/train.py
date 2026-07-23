@@ -10,7 +10,8 @@ from modules.common.model_training import (
     build_baseline_model,
     train_model,
     build_random_forest,
-    build_xgboost
+    build_xgboost,
+    cross_validate_model
 )
 
 from modules.common.preprocessing import (
@@ -54,6 +55,11 @@ pipeline = train_model(
     pipeline,
     X_train,
     y_train
+)
+cross_validate_model(
+    model=pipeline,
+    X_train=X_train,
+    y_train=y_train,
 )
 
 evaluate_model(
