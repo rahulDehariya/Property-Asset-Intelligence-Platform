@@ -22,6 +22,7 @@ from modules.common.preprocessing import (
 from modules.maintenance.evaluation import evaluate_model
 from modules.maintenance.feature_importance import show_feature_importance
 from modules.common.save_model import save_model
+from common.model_tuning import (tune_classifier)
 
 df = load_maintenance_dataset()
 df = build_feature(df)
@@ -60,6 +61,13 @@ cross_validate_model(
     model=pipeline,
     X_train=X_train,
     y_train=y_train,
+)
+
+best_model, best_params, best_score = tune_classifier(
+    model=pipeline,
+    X_train=X_train,
+    y_train=y_train,
+    param_distributions=param_grid,
 )
 
 evaluate_model(
