@@ -335,3 +335,35 @@ streamlit run dashboard/Home.py
 **Rahul Dehariya**
 
 Built with ❤️ using Python, PostgreSQL, Scikit-learn and Streamlit.
+## 🔬 Point-in-Time-Correct Maintenance ML Dataset
+
+The maintenance classifier now uses a historical snapshot design instead of a rule-generated target.
+
+For each building and monthly snapshot date:
+
+```text
+Previous 180 days                         Next 90 days
+------------------                        ------------
+maintenance jobs                         maintenance jobs
+maintenance cost                         ↓
+emergency/high-priority jobs          TARGET
+inspection condition                     maintenance_required_next_90d
+complaints
+building/property attributes
+        ↓
+    ML FEATURES
+```
+
+### Target definition
+
+`maintenance_required_next_90d = 1` when the building has at least one maintenance job strictly after the snapshot date and within the following 90 days.
+
+### Leakage controls
+
+- Historical features are limited to records available on or before the snapshot date.
+- Future maintenance events are used only to construct the label.
+- Monthly chronological snapshots are used instead of random row-level sampling.
+- `incident` is excluded from this predictive dataset because the current schema has no incident event date; using its total count would risk future-data leakage.
+- `snapshot_date` is retained for temporal splitting but is not a model feature.
+
+The reproducible dataset builder is `database/build_ml_dataset.py` and the validation checks are in `database/validate_ml_dataset.py`.
