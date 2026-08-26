@@ -11,17 +11,15 @@ def _load(name: str, parse_dates=None) -> pd.DataFrame:
 
 def build_maintenance_ml_dataset(
     history_days: int = 180,
-    horizon_days: int = 90,
     snapshot_frequency: str = "MS",
 ) -> pd.DataFrame:
     """
     Build a point-in-time-correct maintenance prediction dataset.
 
-    Each row represents one building at one historical snapshot date.
-
+    Each row represents one building at one monthly snapshot date.
     Features use only information available on or before snapshot_date.
-    The target looks forward and asks whether the building has at least
-    one maintenance job in the next `horizon_days` days.
+    The target is a simple maintenance-required YES/NO outcome based on
+    whether a maintenance job occurs before the next monthly snapshot.
     """
     building = _load("building.csv", parse_dates=["last_renovation"])
     maintenance = _load("maintenance_job.csv", parse_dates=["job_date"])
@@ -39,7 +37,7 @@ def build_maintenance_ml_dataset(
     )
 
     # Use monthly snapshots. The first snapshot has a complete history window;
-    # the last snapshot has a complete future-label window.
+    # the last snapshot is excluded because it has no next monthly observation.
     min_date = min(
         maintenance["job_date"].min(),
         inspection["inspection_date"].min(),
@@ -48,7 +46,7 @@ def build_maintenance_ml_dataset(
     max_date = maintenance["job_date"].max()
 
     start = min_date + pd.Timedelta(days=history_days)
-    end = max_date - pd.Timedelta(days=horizon_days)
+    end = (max_date - pd.offsets.MonthBegin(1)).normalize()
     snapshots = pd.date_range(start=start, end=end, freq=snapshot_frequency)
 
     if len(snapshots) == 0:
@@ -82,7 +80,7 @@ def build_maintenance_ml_dataset(
     for snapshot_date in snapshots:
         snapshot_date = pd.Timestamp(snapshot_date)
         history_start = snapshot_date - pd.Timedelta(days=history_days)
-        future_end = snapshot_date + pd.Timedelta(days=horizon_days)
+        next_snapshot = snapshot_date + pd.offsets.MonthBegin(1)
 
         frame = base.copy()
         frame["snapshot_date"] = snapshot_date
@@ -175,23 +173,26 @@ def build_maintenance_ml_dataset(
             )
             frame = frame.merge(cg, on="building_id", how="left")
 
-        # Future target: any maintenance job strictly after snapshot and
-        # within the next 90 days.
+        # Target: simple YES/NO maintenance-required outcome.
+        # Because this is a predictive model, the label must come from an
+        # outcome after the snapshot rather than from the same features used
+        # by the model. We use the next monthly observation as the label window
+        # so there is no arbitrary 90-day business assumption.
         future = maintenance[
             (maintenance["job_date"] > snapshot_date)
-            & (maintenance["job_date"] <= future_end)
+            & (maintenance["job_date"] <= next_snapshot)
         ]
         future_target = (
             future.groupby("building_id")
             .size()
-            .rename("future_maintenance_jobs_90d")
+            .rename("future_maintenance_jobs")
             .reset_index()
         )
         frame = frame.merge(future_target, on="building_id", how="left")
-        frame["maintenance_required_next_90d"] = (
-            frame["future_maintenance_jobs_90d"].fillna(0).gt(0).astype(int)
+        frame["maintenance_required"] = (
+            frame["future_maintenance_jobs"].fillna(0).gt(0).astype(int)
         )
-        frame = frame.drop(columns=["future_maintenance_jobs_90d"])
+        frame = frame.drop(columns=["future_maintenance_jobs"])
 
         rows.append(frame)
 
@@ -238,4 +239,4 @@ if __name__ == "__main__":
     print(f"Buildings: {df['building_id'].nunique():,}")
     print(f"Snapshots: {df['snapshot_date'].nunique():,}")
     print("Target distribution:")
-    print(df["maintenance_required_next_90d"].value_counts(normalize=True).sort_index())
+    print(df["maintenance_required"].value_counts(normalize=True).sort_index())

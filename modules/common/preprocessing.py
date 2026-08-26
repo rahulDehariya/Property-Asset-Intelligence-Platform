@@ -7,7 +7,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 
-TARGET_COLUMN = "maintenance_required_next_90d"
+TARGET_COLUMN = "maintenance_required"
 
 
 def drop_unused_columns(df: pd.DataFrame) -> pd.DataFrame:

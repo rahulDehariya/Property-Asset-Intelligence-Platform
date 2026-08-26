@@ -16,11 +16,10 @@ def run():
     print(f"Train:      {train['snapshot_date'].min().date()} -> {train['snapshot_date'].max().date()} ({len(train):,} rows)")
     print(f"Validation: {validation['snapshot_date'].min().date()} -> {validation['snapshot_date'].max().date()} ({len(validation):,} rows)")
     print(f"Test:       {test['snapshot_date'].min().date()} -> {test['snapshot_date'].max().date()} ({len(test):,} rows)")
-    print(f"Train target rate: {train['maintenance_required_next_90d'].mean():.3f}")
-    print(f"Validation target rate: {validation['maintenance_required_next_90d'].mean():.3f}")
-    print(f"Test target rate: {test['maintenance_required_next_90d'].mean():.3f}\n")
+    print(f"Train target rate: {train['maintenance_required'].mean():.3f}")
+    print(f"Validation target rate: {validation['maintenance_required'].mean():.3f}")
+    print(f"Test target rate: {test['maintenance_required'].mean():.3f}\n")
 
-    target = "maintenance_required_next_90d"
     train_model_df = drop_unused_columns(train)
     validation_model_df = drop_unused_columns(validation)
     test_model_df = drop_unused_columns(test)

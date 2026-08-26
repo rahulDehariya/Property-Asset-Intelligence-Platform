@@ -8,6 +8,7 @@ from xgboost import XGBClassifier
 
 
 def temporal_split_data(df, date_column="snapshot_date", train_end="2025-08-01", validation_end="2025-12-01"):
+    """Chronological train/validation/test split for point-in-time prediction."""
     dates = np.asarray(df[date_column].astype("datetime64[ns]"))
     train_cutoff = np.datetime64(train_end)
     validation_cutoff = np.datetime64(validation_end)

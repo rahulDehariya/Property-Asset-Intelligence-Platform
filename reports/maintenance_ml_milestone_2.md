@@ -7,7 +7,7 @@ Validate the rebuilt point-in-time dataset and establish a leakage-safe baseline
 - 13,500 building-month snapshots
 - 500 buildings
 - 27 monthly snapshots
-- Binary target: `maintenance_required_next_90d`
+- Binary target: `maintenance_required`
 - Positive rate: 44.64%
 - No duplicate building/snapshot pairs
 - One missing-value pattern: `avg_completion_days_180d`, caused by buildings with no completed maintenance history in the window

@@ -12,7 +12,7 @@ DATA_DIR = Path("data")
 #
 # Each row represents one building at one monthly snapshot date.
 # Features use only records available on/before snapshot_date.
-# Target = at least one maintenance job in the following 90 days.
+# Target = at least one maintenance job before the next monthly snapshot.
 #
 # IMPORTANT:
 # incident has no event date in the current schema, so it is intentionally
@@ -22,7 +22,6 @@ MAINTENANCE_DATASET_QUERY = """
 WITH params AS (
     SELECT
         180::int AS history_days,
-        90::int AS horizon_days
 ),
 
 snapshot_dates AS (
@@ -35,7 +34,7 @@ snapshot_dates AS (
         date_trunc(
             'month',
             (SELECT MAX(job_date) FROM maintenance_job)
-            - (SELECT horizon_days FROM params) * INTERVAL '1 day'
+            - INTERVAL '1 month'
         )::date,
         INTERVAL '1 month'
     )::date AS snapshot_date
@@ -175,13 +174,12 @@ future_maintenance AS (
     SELECT
         bs.building_id,
         bs.snapshot_date,
-        COUNT(mj.job_id) AS future_maintenance_jobs_90d
+        COUNT(mj.job_id) AS future_maintenance_jobs
     FROM building_snapshots bs
     LEFT JOIN maintenance_job mj
         ON mj.building_id = bs.building_id
        AND mj.job_date > bs.snapshot_date
-       AND mj.job_date <= bs.snapshot_date
-           + (SELECT horizon_days FROM params) * INTERVAL '1 day'
+       AND mj.job_date < bs.snapshot_date + INTERVAL '1 month'
     GROUP BY bs.building_id, bs.snapshot_date
 )
 
@@ -254,9 +252,9 @@ SELECT
         AS unresolved_complaints_180d,
 
     CASE
-        WHEN fm.future_maintenance_jobs_90d > 0 THEN 1
+        WHEN fm.future_maintenance_jobs > 0 THEN 1
         ELSE 0
-    END AS maintenance_required_next_90d
+    END AS maintenance_required
 
 FROM building_snapshots bs
 LEFT JOIN maintenance_features mf

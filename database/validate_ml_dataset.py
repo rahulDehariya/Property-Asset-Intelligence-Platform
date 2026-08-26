@@ -8,7 +8,7 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data"
 
-TARGET = "maintenance_required_next_90d"
+TARGET = "maintenance_required"
 REQUIRED_COLUMNS = {
     "building_id",
     "snapshot_date",
@@ -37,9 +37,10 @@ def validate(path: Path = DATA_DIR / "maintenance_ml_dataset.csv") -> None:
 
     # Verify every target directly against the source maintenance events.
     for snapshot_date, snapshot_df in df.groupby("snapshot_date", sort=False):
+        next_snapshot = snapshot_date + pd.offsets.MonthBegin(1)
         future = maintenance[
             (maintenance["job_date"] > snapshot_date)
-            & (maintenance["job_date"] <= snapshot_date + pd.Timedelta(days=90))
+            & (maintenance["job_date"] <= next_snapshot)
         ]
         expected = snapshot_df["building_id"].isin(future["building_id"])
         actual = snapshot_df[TARGET].eq(1)
@@ -52,8 +53,8 @@ def validate(path: Path = DATA_DIR / "maintenance_ml_dataset.csv") -> None:
         min(maintenance["job_date"]) + pd.Timedelta(days=180)
     ).replace(day=1), "Snapshots start before the history window is available."
     assert df["snapshot_date"].max() <= (
-        max(maintenance["job_date"]) - pd.Timedelta(days=90)
-    ).replace(day=1), "Snapshots extend beyond the complete target horizon."
+        max(maintenance["job_date"]) - pd.offsets.MonthBegin(1)
+    ).replace(day=1), "Snapshots extend beyond the complete target window."
 
     print("Dataset validation PASSED")
     print(f"Rows: {len(df):,}")

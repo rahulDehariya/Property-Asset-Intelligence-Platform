@@ -342,12 +342,12 @@ The maintenance classifier now uses a historical snapshot design instead of a ru
 For each building and monthly snapshot date:
 
 ```text
-Previous 180 days                         Next 90 days
+Previous 180 days                         Next monthly observation
 ------------------                        ------------
 maintenance jobs                         maintenance jobs
 maintenance cost                         ↓
 emergency/high-priority jobs          TARGET
-inspection condition                     maintenance_required_next_90d
+inspection condition                     maintenance_required
 complaints
 building/property attributes
         ↓
@@ -356,7 +356,7 @@ building/property attributes
 
 ### Target definition
 
-`maintenance_required_next_90d = 1` when the building has at least one maintenance job strictly after the snapshot date and within the following 90 days.
+`maintenance_required = 1` when the building has at least one maintenance job strictly after the snapshot date and before the next monthly observation. The target comes from a future maintenance outcome, so it is not built from the same historical features used by the model.
 
 ### Leakage controls
 
