@@ -21,7 +21,7 @@ DATA_DIR = Path("data")
 MAINTENANCE_DATASET_QUERY = """
 WITH params AS (
     SELECT
-        180::int AS history_days,
+        180::int AS history_days
 ),
 
 snapshot_dates AS (

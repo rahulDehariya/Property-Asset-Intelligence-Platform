@@ -1,19 +1,35 @@
-# Environment
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables
 .env
 
-# Python
-.venv/
-__pycache__/
-*.pyc
+# MLflow local database
+mlflow.db
+mlruns/
 
-# macOS
-.DS_Store
+# MLflow artifacts / local runs
+artifacts/
+
+# Streamlit
+.streamlit/secrets.toml
 
 # Jupyter
 .ipynb_checkpoints/
 
-# VS Code
+# OS
+.DS_Store
+
+# IDE
 .vscode/
+.idea/
 
 # Logs
 *.log
